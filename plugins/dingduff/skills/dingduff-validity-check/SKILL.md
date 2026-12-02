@@ -1,6 +1,6 @@
 ---
 name: "dingduff-validity-check"
-description: "Confirm whether a specific case is still good law before an argument rests on it. ALWAYS RUN IN A SUBAGENT (use Opus) — never in the main context window. Subagent will return the valid/invalid finding. Driven by the opinion_verify tool, with a docket check via the PACER tools for federal origins. Use on ANY load-bearing case — one an argument, memo section, brief point, or client advice actually rests on — whose validity has not already been confirmed. Also use when a case's status is contested or when a cite-check flags an authority. Delegate the citation plus the proposition it is cited for; get back a short verdict with confidence and coverage limits. (v3.9)"
+description: "Confirm whether a specific case is still good law before an argument rests on it. ALWAYS RUN IN A SUBAGENT (use Opus) — never in the main context window. Subagent will return the valid/invalid finding. Driven by the DingDuff Citator (the opinion_verify tool), with a docket check via the PACER tools for federal origins. Use on ANY load-bearing case — one an argument, memo section, brief point, or client advice actually rests on — whose validity has not already been confirmed. Also use when a case's status is contested or when a cite-check flags an authority. Delegate the citation plus the proposition it is cited for; get back a short verdict with confidence and coverage limits. (v3.10)"
 license: "DingDuff Skills License 1.0 — LICENSE.md has complete terms"
 ---
 
@@ -8,7 +8,7 @@ license: "DingDuff Skills License 1.0 — LICENSE.md has complete terms"
 
 Determines whether one case is still good law **for the specific proposition it is being cited for**. Deeper than the light treatment sweep in `dingduff-legal-research/references/validity.md`. Use that to triage; use this before an argument or opinion actually rests on a case.
 
-Built around `opinion_verify`. If it is unavailable, load `references/fallback.md`.
+Built around the DingDuff Citator — the `opinion_verify` tool. If it is unavailable, load `references/fallback.md`.
 
 **Parameter detail, output anatomy, index glossary, failure modes, and cost live in `references/opinion-verify.md`.** Keep this file in context; load that one when you need to change a default, when a response contains something you do not recognise, or when a status comes back other than `ok`.
 
@@ -286,7 +286,7 @@ Always qualified by the proposition. Name the replacement whenever the case is u
 
 ## Return to the caller
 
-Roughly 250 words. Structured, quoting the operative language, no traversal narrative.
+Roughly 250 words. Structured, quoting the operative language, no traversal narrative. Where the report names the tool, call it the DingDuff Citator — the name the attorney knows it by — not `opinion_verify`.
 
 ```
 CASE: <full citation>

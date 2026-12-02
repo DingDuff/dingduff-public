@@ -113,7 +113,7 @@ The core research tools work well: **searching and reading** court opinions,
 statutes, and rules, and **searching PACER**.
 
 A couple of DingDuff features are built specifically for Claude and won't behave
-the same in ChatGPT — the interactive **citation-check review panel** and **saving
+the same in ChatGPT — the interactive **Show Me panel** and **saving
 source files** to a working folder. For those, use Claude (see [Home](Home)).
 
 ---

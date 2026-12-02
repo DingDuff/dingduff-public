@@ -106,10 +106,13 @@ what it can reach for:
 - **Read the full text** of any opinion, or get just the **case metadata** —
   court, date, precedential status, reporter citations, judges, and how many
   times the case has been cited.
-- **Trace the citation network:** a built‑in citator finds every opinion that
-  **cites** a given case, and surfaces **related** opinions on the same issue —
-  so you can check whether authority is still good law and follow a doctrine
-  forward and backward.
+- **Trace the citation network:** find every opinion that **cites** a given
+  case, and surface **related** opinions on the same issue — so you can follow
+  a doctrine forward and backward.
+- **Check whether a case is still good law:** the **DingDuff Citator** gathers
+  every later opinion from a court that could have overruled or narrowed your
+  case and pulls the passages where those courts discuss it — the evidence a
+  validity check runs on.
 - **Save your own copy** of any opinion (full text) to a folder on your computer,
   so your research library is yours to keep.
 
@@ -129,8 +132,8 @@ what it can reach for:
 
 ### ✓ Citation checking
 - After you draft, **verify every citation** in the document against the actual
-  source text and open an **interactive review panel** where you — the attorney —
-  give the final verdict on each cite. (See
+  source text and open the **Show Me panel**, an interactive review where you — the
+  attorney — give the final verdict on each cite. (See
   [below](#citation-checking-reliable-and-private).)
 
 ## How it works
@@ -177,8 +180,8 @@ lives in your skill picker and triggers automatically when relevant.
 |-------|:---:|--------------|
 | **Legal Research** — [`download`](dist/dingduff_legal-research_v2.7.skill) | v2.7 | End‑to‑end research: finds, retrieves, reads, and **validates** the controlling cases, statutes, and regulations; maps the citation network and statutory landscape; confirms everything is still good law. Screens every case cheaply, escalates the ones your argument rests on to the full Validity Check, and **tells you which cases got which**. Scales from a quick "what's the law on X" to a full doctrinal map. |
 | **Legal Analysis** — [`download`](dist/dingduff_legal-analysis_v1.2.skill) | v1.2 | The reasoning engine: frames the issues, synthesizes the governing rule, analyzes the facts against it, organizes the proof (CRAC/CREAC), and deploys authority. Use before drafting anything. |
-| **Validity Check** — [`download`](dist/dingduff_validity-check_v3.9.skill) | v3.9 | Before an argument rests on a case, confirms it is still good law **for the proposition you're citing it for**: reads the **docket** for federal cases to see whether the decision itself was appealed, reversed, vacated, or amended; sweeps forward for overruling and erosion; checks the authorities the case leaned on; and looks for a rule that moved without anyone citing it. Returns a verdict with its confidence and its coverage limits. Legal Research calls it automatically on load‑bearing cases; you can also point it at one case yourself. |
-| **Citation Check** — [`download`](dist/dingduff_citation-check_v2.5.10.skill) | v2.5.10 | After you draft a memo (Markdown, Word, or Google Docs), verifies every citation against your stored sources plus anything else you supply, quality-checks each highlighted passage for substance, then opens an interactive attorney review panel and records your verdicts. A quote from struck-through (deleted) or underlined (added) source text is flagged, never silent. |
+| **Validity Check** — [`download`](dist/dingduff_validity-check_v3.10.skill) | v3.10 | Before an argument rests on a case, confirms it is still good law **for the proposition you're citing it for**: reads the **docket** for federal cases to see whether the decision itself was appealed, reversed, vacated, or amended; sweeps forward for overruling and erosion with the **DingDuff Citator**; checks the authorities the case leaned on; and looks for a rule that moved without anyone citing it. Returns a verdict with its confidence and its coverage limits. Legal Research calls it automatically on load‑bearing cases; you can also point it at one case yourself. |
+| **Citation Check** — [`download`](dist/dingduff_citation-check_v2.5.11.skill) | v2.5.11 | After you draft a memo (Markdown, Word, or Google Docs), verifies every citation against your stored sources plus anything else you supply, quality-checks each highlighted passage for substance, then opens the Show Me panel, an interactive attorney review, and records your verdicts. A quote from struck-through (deleted) or underlined (added) source text is flagged, never silent. |
 | **Legal Citation Format** — [`download`](dist/dingduff_legal-citation-format_v1.4.skill) | v1.4 | Formats citations the way courts expect — signals, pincites, short forms (*id.*/*supra*), string cites, block quotes. Follows *The Indigo Book*. Form only; works standalone (no connector needed). |
 
 The research and analysis skills are designed to work **together**: research
@@ -242,9 +245,12 @@ setup, Team/Enterprise plans, mobile, and troubleshooting.
 ## Citation checking: reliable and private
 
 DingDuff's citation checker takes a piece of legal writing you've drafted, checks
-**every citation against the actual source text**, and opens a review panel where
+**every citation against the actual source text**, and opens the **Show Me panel**, where
 **you give the final word** on each one — then produces a printable audit record
 for the file.
+
+It's called the Show Me panel because that is its job: Claude shows you the
+source behind every citation instead of asking you to take its word for it.
 
 - **Quotes are verified by code, not by the AI's memory.** Claude proposes the
   supporting passage; a small program running in *your own session* then searches
@@ -256,7 +262,7 @@ for the file.
   side, and you mark it **verified**, **needs attention**, or **rejected** — with
   a note where useful.
 - **It's private by design.** The checking runs entirely on your machine and
-  sends nothing. The interactive panel passes your document through DingDuff only
+  sends nothing. The Show Me panel passes your document through DingDuff only
   as the arguments needed to draw it, never stored or logged — and there's a
   standalone `review.html` if you'd rather nothing transit at all. DingDuff keeps
   no copy of your draft or your verdicts. The

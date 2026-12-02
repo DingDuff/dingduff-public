@@ -1,4 +1,4 @@
-# `opinion_verify` — tool reference
+# The DingDuff Citator (`opinion_verify`) — tool reference
 
 Operating manual for the tool. Load this when you need to change a parameter from the default call, when a response contains something you do not recognise, or when a check comes back with a status other than `ok`. The default call in SKILL.md is correct for most checks and you do not need this file to run one.
 

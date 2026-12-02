@@ -1,6 +1,6 @@
 ---
 name: dingduff-citation-check
-description: "Verify every citation in a drafted legal memo (Markdown, Word, or Google Docs) against stored opinions and statutes plus any other source documents the attorney supplies (a Restatement section, an off-CourtListener case, an opposing brief, a factual PDF). Use after drafting a memo when the user asks to cite-check, citecheck, verify citations, verify quotes, check cites, or validate authorities. Produces cites.json, quality-checks the anchors for substance, and opens the interactive attorney review panel (or a standalone review.html that can display supplied PDF/Word sources in native format with the verified highlights overlaid) for the attorney to review. NOTE: a full cite-check reads every cited source and enumerates every citation instance, so it is context-heavy — run it in a subagent, delegating the cite-check task rather than loading the full skill and every source into the main context window. (v2.5.10)"
+description: "Verify every citation in a drafted legal memo (Markdown, Word, or Google Docs) against stored opinions and statutes plus any other source documents the attorney supplies (a Restatement section, an off-CourtListener case, an opposing brief, a factual PDF). Use after drafting a memo when the user asks to cite-check, citecheck, verify citations, verify quotes, check cites, or validate authorities. Produces cites.json, quality-checks the anchors for substance, and opens the Show Me panel, the interactive attorney review (or a standalone review.html that can display supplied PDF/Word sources in native format with the verified highlights overlaid) for the attorney to review. NOTE: a full cite-check reads every cited source and enumerates every citation instance, so it is context-heavy — run it in a subagent, delegating the cite-check task rather than loading the full skill and every source into the main context window. (v2.5.11)"
 license: "DingDuff Skills License 1.0 — LICENSE.md has complete terms"
 ---
 
@@ -11,14 +11,14 @@ license: "DingDuff Skills License 1.0 — LICENSE.md has complete terms"
 > whole cite-check task to a subagent rather than loading this skill and all the
 > sources into the main context window. (The subagent can build
 > `proposals.json` / `cites.json` / `review.html`; open the `citecheck_review`
-> panel from the main thread so it renders for the attorney.)
+> Show Me panel from the main thread so it renders for the attorney.)
 
 You orchestrate a propose-and-verify loop: YOU propose verbatim supporting
 quotes; a deterministic local script verifies them and computes anchors. A
 hallucinated quote cannot become a highlight — the script only accepts text
 that actually exists in the source file.
 
-Privacy: verification runs entirely in this session. When the review panel
+Privacy: verification runs entirely in this session. When the Show Me panel
 opens via `citecheck_review`, the memo transits the DingDuff server once as
 tool arguments and is never stored or logged. The standalone `review.html`
 fallback never leaves the machine at all; when it shows a PDF or Word
@@ -86,7 +86,7 @@ Build the sources map:
   section, jurisdiction`. `statute_id` is the `[jurisdiction]/[code]/[section]`
   identifier used with fetch_statute_file (e.g. `TX/property/92.006`,
   `US/18-usc/1001`) — reconstruct it from the file's metadata block. The
-  review panel needs it to re-fetch the statute, so get it right.
+  Show Me panel needs it to re-fetch the statute, so get it right.
 
 ### Working-file sources (non-DingDuff)
 
@@ -105,7 +105,7 @@ CourtListener, the other side's brief, a factual PDF. Treat any such file as a
     ```
     python3 <skill-dir>/scripts/mark_pdf_pages.py --in <tmp>.txt --out sources/<name>.md
     ```
-    The `<<pg. N>>` markers become page pills in the review panel (real PDF
+    The `<<pg. N>>` markers become page pills in the Show Me panel (real PDF
     page numbers for pin-cite checking) and are invisible to quote matching.
     If the document's printed page numbers don't start at 1 (an exhibit
     excerpt), pass `--first-page <n>`. If the script warns about empty pages,
@@ -267,7 +267,7 @@ is being cited for? Is the quoted part of the case the court's actual holding,
 or merely a discussion of the parties' positions? Did I highlight all of the
 relevant material?
 
-Before you present the review panel to the attorney, take the opportunity to
+Before you present the Show Me panel to the attorney, take the opportunity to
 correct any citation anchors which may be misplaced so the attorney can review
 the most relevant parts of the case for each citation. Common errors needing
 correction include: (a) highlighting a party's position as the holding of the
@@ -283,11 +283,15 @@ Step 5 so the shifted anchors are re-validated before the panel opens.
 
 ## Step 7 — Open the attorney review
 
-There are two review surfaces, and for PDFs/Word docs the difference is the
-whole point of v2.5.0's native rendering:
+The attorney reviews in the Show Me panel. Call it that when you talk to them.
+It is the name they know it by: it is where you show them the source behind
+each citation instead of asking them to take your word for it.
 
-- **In-conversation panel** (`citecheck_review` MCP tool) — renders the review
-  inline but is **text-only**: every source, PDF included, shows as extracted
+The Show Me panel comes in two forms, and for PDFs/Word docs the difference is
+the whole point of native rendering:
+
+- **In-conversation panel** (`citecheck_review` MCP tool) — renders the Show Me
+  panel inline but is **text-only**: every source, PDF included, shows as extracted
   text with highlights. It never displays native pages.
 - **Standalone `review.html`** (`build_review.py`) — when a source carries an
   `original` (Step 2), this **displays the actual PDF/Word document** with the
@@ -311,7 +315,7 @@ Call the `citecheck_review` MCP tool with:
   opinions or statutes here (those are fetched live from DingDuff). Omit the
   argument entirely when there are no document sources.
 
-This renders the two-pane review panel in the conversation (text view). Then
+This renders the two-pane Show Me panel in the conversation (text view). Then
 ALWAYS build the standalone bundle too — it is cheap and local, the only path
 on clients without app support, and the only way to show native PDF/Word pages:
 
@@ -351,6 +355,6 @@ warnings. Then explicitly call out, in prose:
   (added), as in bill and amendment text. Say so in the summary, and never
   present struck words as current law.
 
-Explain next steps: review each citation in the panel (j/k to move, 1–3 for
+Explain next steps: review each citation in the Show Me panel (j/k to move, 1–3 for
 verdicts), then click "Send review to Claude" (panel) or "Export
 review.json" (standalone).

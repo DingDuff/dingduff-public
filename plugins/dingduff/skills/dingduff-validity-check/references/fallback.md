@@ -1,4 +1,4 @@
-# Fallback — validity checking without `opinion_verify`
+# Fallback — validity checking without the DingDuff Citator (`opinion_verify`)
 
 Everything the tool did for you, done by hand. The judgment steps in SKILL.md are unchanged; what changes is that you now assemble the evidence yourself, and you lose the signals that made triage cheap.
 
@@ -56,7 +56,7 @@ The first catches recent treatment. The second is the one people skip and should
 
 Raise `limit_results` (max 500) when a case is heavily cited; each 20 results costs roughly one API request.
 
-**A zero result is not proof a case is uncited.** The response carries a warning when CourtListener's own metadata suggests citations exist that the citator did not return — read for it.
+**A zero result is not proof a case is uncited.** The response carries a warning when CourtListener's own metadata suggests citations exist that the citing-cases index did not return — read for it.
 
 ## F3 — Word searches
 
@@ -107,7 +107,7 @@ Separate writings do not overrule. Recurse on adverse authority — the case tha
 
 Report the verdict in the standard format from SKILL.md, with three additions to the coverage line:
 
-- That `opinion_verify` was unavailable and this route was used instead.
+- That the DingDuff Citator (`opinion_verify`) was unavailable and this route was used instead.
 - Which routes produced the citing results — F2, F3, or both.
 - That tiering, co-occurrence detection, and truncation reporting were unavailable, so the completeness of the sweep is unmeasured.
 
