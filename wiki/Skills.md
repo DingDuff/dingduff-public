@@ -81,18 +81,18 @@ marketplace.
 
 ### Case validity
 
-- **`dingduff-validity-check`** (v3.9) — before an argument rests on a case,
+- **`dingduff-validity-check`** (v3.10) — before an argument rests on a case,
   confirms the case is still good law **for the proposition you're citing it
   for** (a case gutted on one holding can be untouched on another). It traces
-  the case's own appellate history, sweeps forward for opinions that overruled,
-  limited, or questioned it, checks the authorities the case itself leaned on in
+  the case's own appellate history, sweeps forward with the **DingDuff Citator**
+  for opinions that overruled, limited, or questioned it, checks the authorities the case itself leaned on in
   case one of *those* was later undercut, and looks for a rule that moved
   without any court citing the case at all. You get back a short verdict — valid,
   narrowed, at risk, invalid — with its confidence, what replaces the case if
   it's unusable, and an explicit statement of what the check could **not** see.
   Use it on the cases an argument actually rests on, on any case an opponent
   hands you, and whenever a cite-check flags an authority.
-  Download: [`dingduff_validity-check_v3.9.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_validity-check_v3.9.skill)
+  Download: [`dingduff_validity-check_v3.10.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_validity-check_v3.10.skill)
   **It reads the docket.** For a federal case, the most common way
   a decision stops being law is that it was appealed, reversed, vacated, or
   amended on reconsideration — and a vacatur on reconsideration often leaves no
@@ -110,16 +110,16 @@ marketplace.
 
 ### Citation checking
 
-- **`dingduff-citation-check`** (v2.5.10) — after you draft a memo (Markdown, **Word, or
+- **`dingduff-citation-check`** (v2.5.11) — after you draft a memo (Markdown, **Word, or
   Google Docs**), verifies every citation against the opinion and statute files
   you saved **plus any other source you supply** — a Restatement section, a case
   missing from CourtListener, the other side's brief, a factual PDF — quality-checks
-  that each highlighted passage is the on-point part of the source, and opens a
-  review panel showing the memo and each source side by side. A quotation taken
+  that each highlighted passage is the on-point part of the source, and opens the
+  Show Me panel showing the memo and each source side by side. A quotation taken
   from text a source prints struck through (deleted) or underlined (added) still
   verifies as printed, but the panel and the summary say so. Runs entirely in
   your own session.
-  Download: [`dingduff_citation-check_v2.5.10.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_citation-check_v2.5.10.skill)
+  Download: [`dingduff_citation-check_v2.5.11.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_citation-check_v2.5.11.skill)
   Needs `python3` (Cowork and Claude Code provide it). Save case/statute sources
   first via `fetch_opinion_file` / `fetch_statute_file`; drop any other source (text or a
   text-layer PDF) into your working folder.

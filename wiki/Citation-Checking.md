@@ -6,17 +6,19 @@ Surface it when a user asks whether cite-check is accurate/reliable, whether the
 document or data stays private, what kinds of writing or sources it can check, or
 how the process works. For *installing* the skill, point to the Skills page; the
 dingduff-citation-check skill drives the actual run — this page is the explainer.
-Be precise about privacy: the local verification sends nothing, but the interactive
-review panel passes the document through DingDuff once as call arguments (never
+Be precise about privacy: the local verification sends nothing, but the Show Me
+panel passes the document through DingDuff once as call arguments (never
 stored or logged), and the standalone review.html keeps everything on the machine.
 -->
 
 # How Citation Checking Works
 
 DingDuff's citation checker takes a piece of legal writing you've drafted, checks
-every citation in it against the actual source text, and opens a review panel where
+every citation in it against the actual source text, and opens the **Show Me panel**, where
 you — the attorney — give the final word on each one. It then produces a printable
-audit record for the file. This page explains what it can do and the design choices
+audit record for the file. It's called the Show Me panel because that is its job:
+Claude shows you the source behind every citation instead of asking you to take
+its word for it. This page explains what it can do and the design choices
 that make it reliable and private. To install it, see [Skills & Settings](Skills).
 
 ## What it can check
@@ -36,7 +38,7 @@ It checks those citations against:
 
 And it produces:
 
-- An **interactive review panel** showing your document on one side and each cited
+- The **Show Me panel**, showing your document on one side and each cited
   source on the other, with the supporting passage highlighted.
 - Your **recorded verdicts** on each citation.
 - A **printable audit log** for the file and the court.
@@ -71,7 +73,7 @@ as possible:
 
 - **The checking itself is entirely local.** The program that matches quotes to
   sources runs in your own session and sends nothing anywhere.
-- **The interactive review panel** passes your document and the cited excerpts
+- **The Show Me panel** passes your document and the cited excerpts
   through the DingDuff server **once** — only as the arguments needed to draw the
   panel — and they are **never stored or logged**. If you'd rather nothing transit
   at all, the tool also generates a **standalone `review.html`** you can open
