@@ -1,5 +1,6 @@
 """Tests for build_review.py — the standalone review-bundle generator."""
 
+import base64
 import hashlib
 import json
 import re
@@ -275,9 +276,9 @@ class TestOriginalsEmbedding:
         assert 'id="cc-vendor-pdfjs-worker"' in html
         assert 'id="cc-vendor-docx-preview"' not in html
         assert 'id="cc-vendor-jszip"' not in html
-        # Hosted libraries ride as inert {url, sha256} references, never as
-        # executable script src; the small local CSS is embedded base64.
-        assert 'type="application/json" id="cc-vendor-pdfjs"' in html
+        # Vendor code rides as inert base64, never as executable script src.
+        assert 'type="text/plain" id="cc-vendor-pdfjs"' in html
+        assert 'type="text/plain" id="cc-vendor-pdfjs-worker"' in html
         assert 'type="text/plain" id="cc-vendor-pdfjs-css"' in html
 
     def test_no_originals_flag_skips_everything(self, tmp_path, H):
@@ -291,7 +292,6 @@ class TestOriginalsEmbedding:
             {"key": "cl-12345", "reason": "disabled"}]
         # No inert vendor payload tags (the viewer JS naming the ids is fine).
         assert 'type="text/plain" id="cc-vendor-' not in html
-        assert 'type="application/json" id="cc-vendor-' not in html
 
     def test_missing_original_skips_not_fatal(self, tmp_path, H):
         orig, _ = _project_with_original(tmp_path, H)
@@ -370,12 +370,12 @@ class TestOriginalsEmbedding:
         # A tampered vendored library must never be embedded silently.
         vendor = tmp_path / "vendor"
         (vendor / "pdfjs").mkdir(parents=True)
-        (vendor / "pdfjs" / "pdf.min.mjs").write_text("tampered", encoding="utf-8")
-        (vendor / "pdfjs" / "pdf.worker.min.mjs").write_text("w", encoding="utf-8")
+        (vendor / "pdfjs" / "pdf.mjs").write_text("tampered", encoding="utf-8")
+        (vendor / "pdfjs" / "pdf.worker.mjs").write_text("w", encoding="utf-8")
         (vendor / "MANIFEST.json").write_text(json.dumps({"libraries": [
-            {"name": "pdfjs-dist (main)", "file": "pdfjs/pdf.min.mjs",
+            {"name": "pdfjs-dist (main)", "file": "pdfjs/pdf.mjs",
              "version": "0", "sha256": "0" * 64, "license": "Apache-2.0"},
-            {"name": "pdfjs-dist (worker)", "file": "pdfjs/pdf.worker.min.mjs",
+            {"name": "pdfjs-dist (worker)", "file": "pdfjs/pdf.worker.mjs",
              "version": "0", "sha256": "1" * 64, "license": "Apache-2.0"},
         ]}), encoding="utf-8")
         payload = {"originals": {"cl-1": {"media_type": "application/pdf",
@@ -383,39 +383,33 @@ class TestOriginalsEmbedding:
         with pytest.raises(br.FatalError, match="does not match MANIFEST"):
             br.render_vendor_block(payload, vendor)
 
-    def test_hosted_library_is_referenced_by_url_and_sha256(self, tmp_path, H, br):
-        vendor = tmp_path / "vendor"
-        vendor.mkdir()
-        url = "https://example.test/pdf.min.mjs"
-        (vendor / "MANIFEST.json").write_text(json.dumps({"libraries": [
-            {"name": "pdfjs-dist (main)", "file": "pdfjs/pdf.min.mjs",
-             "version": "0", "sha256": "a" * 64, "url": url,
-             "license": "Apache-2.0"},
-            {"name": "pdfjs-dist (worker)", "file": "pdfjs/pdf.worker.min.mjs",
-             "version": "0", "sha256": "b" * 64, "url": url + "?w",
-             "license": "Apache-2.0"},
-            {"name": "css", "file": "pdfjs/text_layer.css", "version": "0",
-             "sha256": "c" * 64, "url": url + "?c", "license": "Apache-2.0"},
-        ]}), encoding="utf-8")
-        payload = {"originals": {"cl-1": {"media_type": "application/pdf",
-                                          "data_b64": "", "sha256": None}}}
-        block = br.render_vendor_block(payload, vendor)
-        m = re.search(r'<script type="application/json" id="cc-vendor-pdfjs">'
-                      r'(.*?)</script>', block)
-        assert json.loads(m.group(1)) == {"url": url, "sha256": "a" * 64}
-
-    def test_hosted_library_without_sha256_is_fatal(self, tmp_path, H, br):
+    def test_missing_vendor_file_is_fatal(self, tmp_path, H, br):
         vendor = tmp_path / "vendor"
         vendor.mkdir()
         (vendor / "MANIFEST.json").write_text(json.dumps({"libraries": [
-            {"name": "pdfjs-dist (main)", "file": "pdfjs/pdf.min.mjs",
-             "version": "0", "sha256": "", "url": "https://example.test/x",
-             "license": "Apache-2.0"},
+            {"name": "pdfjs-dist (main)", "file": "pdfjs/pdf.mjs",
+             "version": "0", "sha256": "0" * 64, "license": "Apache-2.0"},
         ]}), encoding="utf-8")
         payload = {"originals": {"cl-1": {"media_type": "application/pdf",
                                           "data_b64": "", "sha256": None}}}
-        with pytest.raises(br.FatalError, match="no valid sha256"):
+        with pytest.raises(br.FatalError, match="vendor file not found"):
             br.render_vendor_block(payload, vendor)
+
+    def test_shipped_libraries_are_local_readable_builds(self, H):
+        # Every library ships inside the skill as a readable upstream build
+        # with its license alongside: no hosted URLs, no minified files.
+        vendor = H.SKILL_DIR / "viewer" / "vendor"
+        manifest = json.loads((vendor / "MANIFEST.json").read_text(encoding="utf-8"))
+        for lib in manifest["libraries"]:
+            assert "url" not in lib, lib["file"]
+            assert ".min." not in lib["file"], lib["file"]
+            assert (vendor / lib["file"]).is_file(), lib["file"]
+            assert (vendor / lib["license_file"]).is_file(), lib["license_file"]
+            data = (vendor / lib["file"]).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == lib["sha256"], lib["file"]
+        shipped = {p.relative_to(vendor).as_posix()
+                   for p in vendor.rglob("*") if p.is_file()}
+        assert not [p for p in shipped if ".min." in p or p.endswith(".map")]
 
     def test_real_vendor_dir_passes_manifest_check(self, tmp_path, H, br):
         # The shipped vendor tree must satisfy its own manifest.
@@ -425,7 +419,11 @@ class TestOriginalsEmbedding:
                                ".wordprocessingml.document", "data_b64": ""},
         }}
         block = br.render_vendor_block(payload, H.SKILL_DIR / "viewer" / "vendor")
-        for tag_id in ("cc-vendor-pdfjs", "cc-vendor-pdfjs-worker",
-                       "cc-vendor-docx-preview", "cc-vendor-jszip"):
-            assert tag_id in block
+        for rel, tag_id in br.VENDOR_TAG_IDS.items():
+            m = re.search(r'<script type="text/plain" id="%s">([A-Za-z0-9+/=]*)'
+                          r'</script>' % re.escape(tag_id), block)
+            assert m, tag_id
+            # Byte-exact round trip of the shipped file.
+            vendored = (H.SKILL_DIR / "viewer" / "vendor" / rel).read_bytes()
+            assert base64.b64decode(m.group(1)) == vendored
         assert "Apache-2.0" in block   # license notice comment
