@@ -110,7 +110,7 @@ marketplace.
 
 ### Citation checking
 
-- **`dingduff-citation-check`** (v2.5.11) — after you draft a memo (Markdown, **Word, or
+- **`dingduff-citation-check`** (v2.5.12) — after you draft a memo (Markdown, **Word, or
   Google Docs**), verifies every citation against the opinion and statute files
   you saved **plus any other source you supply** — a Restatement section, a case
   missing from CourtListener, the other side's brief, a factual PDF — quality-checks
@@ -119,7 +119,7 @@ marketplace.
   from text a source prints struck through (deleted) or underlined (added) still
   verifies as printed, but the panel and the summary say so. Runs entirely in
   your own session.
-  Download: [`dingduff_citation-check_v2.5.11.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_citation-check_v2.5.11.skill)
+  Download: [`dingduff_citation-check_v2.5.12.skill`](https://github.com/DingDuff/dingduff-public/blob/HEAD/dist/dingduff_citation-check_v2.5.12.skill)
   Needs `python3` (Cowork and Claude Code provide it). Save case/statute sources
   first via `fetch_opinion_file` / `fetch_statute_file`; drop any other source (text or a
   text-layer PDF) into your working folder.

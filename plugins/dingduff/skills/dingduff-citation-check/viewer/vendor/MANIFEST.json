@@ -1,25 +1,23 @@
 {
-  "_comment": "Third-party viewer libraries for STANDALONE review bundles only (never served to the MCP App iframe). An entry with a `url` is hosted, unmodified, on the dingduff-public `viewer-vendor` branch and pinned by commit: build_review.py writes its url+sha256 into the bundle, and the viewer downloads it when a PDF or Word source is opened and refuses to run it unless the sha256 matches. An entry without a `url` is a local file under this directory; build_review.py checks its sha256 before embedding it. To upgrade a library: commit the pinned upstream file to the viewer-vendor branch, repoint url (new commit) + version + sha256 here, and re-run the skill's pytest suite.",
+  "_comment": "Third-party viewer libraries, injected into STANDALONE review bundles only (never served to the MCP App iframe). Each file below is the readable (unminified) upstream build, copied byte-for-byte from the npm release named in `upstream`, with its license text alongside. build_review.py verifies each file's sha256 against this manifest before embedding it as base64 and fails loudly on drift; the review file never downloads anything. To upgrade a library: take the unminified file from the new npm release, replace the file here, update version+sha256+upstream, and re-run the skill's pytest suite.",
   "libraries": [
     {
       "name": "pdfjs-dist (main)",
-      "file": "pdfjs/pdf.min.mjs",
+      "file": "pdfjs/pdf.mjs",
       "version": "5.7.284",
-      "sha256": "93a1c3b8106822070313c9a001623d086be33bc1f7743081eef27353f7266959",
-      "url": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/pdfjs/pdf.min.mjs",
-      "upstream": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.7.284.tgz (package/legacy/build/pdf.min.mjs)",
+      "sha256": "1aa308b64ccde6d6270975269ca7848a504579ef5059ea5ada6ea1290b9c1f30",
+      "upstream": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.7.284.tgz (package/legacy/build/pdf.mjs)",
       "license": "Apache-2.0",
-      "license_file": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/pdfjs/LICENSE"
+      "license_file": "pdfjs/LICENSE"
     },
     {
       "name": "pdfjs-dist (worker)",
-      "file": "pdfjs/pdf.worker.min.mjs",
+      "file": "pdfjs/pdf.worker.mjs",
       "version": "5.7.284",
-      "sha256": "cd10f3bdfa9bb5eb7632776675385f5948f4b09afe6b8b563b6199aa99d5da52",
-      "url": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/pdfjs/pdf.worker.min.mjs",
-      "upstream": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.7.284.tgz (package/legacy/build/pdf.worker.min.mjs)",
+      "sha256": "1f72bf3cf558de85a7190b542e7849886bbea9bc7a40ce610c2c6b4008e07a48",
+      "upstream": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-5.7.284.tgz (package/legacy/build/pdf.worker.mjs)",
       "license": "Apache-2.0",
-      "license_file": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/pdfjs/LICENSE"
+      "license_file": "pdfjs/LICENSE"
     },
     {
       "name": "pdfjs-dist (text-layer CSS)",
@@ -32,23 +30,21 @@
     },
     {
       "name": "docx-preview",
-      "file": "docx-preview/docx-preview.min.js",
+      "file": "docx-preview/docx-preview.js",
       "version": "0.4.0",
-      "sha256": "051ef503f2677d53159a388b7384e950eda41ea4e47a103e5e36f124d7faea40",
-      "url": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/docx-preview/docx-preview.min.js",
-      "upstream": "https://registry.npmjs.org/docx-preview/-/docx-preview-0.4.0.tgz (package/dist/docx-preview.min.js)",
+      "sha256": "48206d7d7ab55fcdf50e5a47aff0bd15734b3da6dd30e0b46e47ca172d0e16fc",
+      "upstream": "https://registry.npmjs.org/docx-preview/-/docx-preview-0.4.0.tgz (package/dist/docx-preview.js)",
       "license": "Apache-2.0",
-      "license_file": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/docx-preview/LICENSE"
+      "license_file": "docx-preview/LICENSE"
     },
     {
       "name": "jszip",
-      "file": "jszip/jszip.min.js",
+      "file": "jszip/jszip.js",
       "version": "3.10.1",
-      "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
-      "url": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/jszip/jszip.min.js",
-      "upstream": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz (package/dist/jszip.min.js)",
+      "sha256": "e2e1be5c22d3f15b0b89e676d3eede94644529996d9898a6b1587c9908a78506",
+      "upstream": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz (package/dist/jszip.js)",
       "license": "MIT (dual MIT/GPLv3; used under MIT)",
-      "license_file": "https://raw.githubusercontent.com/DingDuff/dingduff-public/aeeec64c44d4a1a6c3311e42b6d75e96e67ee34f/jszip/LICENSE.markdown"
+      "license_file": "jszip/LICENSE.markdown"
     }
   ]
 }
